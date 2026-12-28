@@ -1,0 +1,9 @@
+*.exe
+*.zip
+*.log
+agent.json
+accounts.json
+state.json
+.dev.vars
+.wrangler/
+node_modules/
