@@ -14,10 +14,12 @@
 
 | الملف | الوظيفة |
 |---|---|
-| `Setup.exe` | تثبيت الخدمة والربط التلقائي بالموقع بكود من ٦ أحرف |
+| `Setup.exe` | تثبيت الخدمة والربط التلقائي بالموقع بكود من ٦ أحرف + نسخ البرامج وإنشاء الاختصارات |
 | `ProtectionTool.exe` | البرنامج الرئيسي + خدمة `ConsistencyAgent` |
+| `RunAs.exe` | يفتح نافذة «تشغيل كمسؤول» مباشرة (نفس `ProtectionTool.exe --runas`) |
+| `Timer.exe` | يفتح نافذة المؤقّت مباشرة (نفس `ProtectionTool.exe --timer`) |
 | `Uninstall.exe` | إلغاء التثبيت بالكامل وإرجاع كل الإعدادات للافتراضي |
-| `Repair.exe` | إعادة تثبيت/إصلاح خدمة `ConsistencyAgent` |
+| `Repair.exe` | إعادة تثبيت/إصلاح خدمة `ConsistencyAgent` + الاختصارات |
 
 ### المتطلبات
 
@@ -33,9 +35,10 @@
 3. سيظهر **كود ربط من ٦ أحرف** — انسخه.
 4. من الموقع: سجّل الدخول أو أنشئ حسابًا جديدًا، ثم من صفحة **«احمِ جهازك»** اكتب الكود.
 5. بمجرد كتابة الكود، يكمّل `Setup.exe` تلقائيًا:
-   - إنشاء `C:\Admin\ProtectionTool` ونسخ ملفات البرنامج.
+   - إنشاء `C:\Admin\ProtectionTool` ونسخ ملفات البرنامج (ومنها `RunAs.exe` و`Timer.exe`).
    - تثبيت خدمة **ConsistencyAgent** وتشغيلها.
    - حفظ مفتاح الجهاز في `agent.json` وربط الجهاز بحسابك على الموقع (يظهر Online).
+   - إنشاء اختصارين على سطح المكتب: **Consistency - تشغيل كمسؤول** و**Consistency - المؤقّت**.
 
 لا يطلب البرنامج منك أي أسرار أو مفاتيح أو إيميل — فقط اختيار الحسابات المحلية ثم الكود.
 
@@ -51,7 +54,8 @@
 - إيقاف وحذف خدمة `ConsistencyAgent` والمهام المجدولة الخاصة بها.
 - فصل الجهاز عن الموقع (إزالته من حسابك).
 - التراجع عن خطوات الحماية المطبّقة وإرجاع صلاحيات NTFS والإعدادات الافتراضية.
-- حذف ملفات البرنامج من `C:\Admin\ProtectionTool`.
+- حذف الاختصارات من سطح المكتب.
+- حذف ملفات البرنامج من `C:\Admin\ProtectionTool` (بما فيها `RunAs.exe` و`Timer.exe`).
 
 ## ملاحظات أمنية
 
@@ -62,9 +66,11 @@
 ## SHA-256 (v1.0.0)
 
 ```
-Consistency-Install-v1.0.0.zip  48E5E9F9549D6CD67C979FE43F37973BBF7C0D62D7477D3754785B91B5218993
-ProtectionTool.exe              9B89CC0296B9C97E622A08F8E8983D6C6C0464589305AAE0AC89AB18DF907D07
-Setup.exe                       6BF0D5B40FA075097186F3D3CB15D093B7955F7EB3F4E7DB70925A213E034D0E
-Uninstall.exe                   1D2ABA61E28D32A96B4B255E33FBC82326C3239F086FB92AAF1D8137C1132B1B
-Repair.exe                      71AF9A6A667A4728861ED729A6E4A18461827D9480A92AF0F4C2DADC01A3C92C
+Consistency-Install-v1.0.0.zip  C760437869CCFBBA8DE42668A8CF89BD7A5687D618AD1603D18A1B7337AEA97C
+ProtectionTool.exe              170C2111B9541731B76E06E74D7AEF3823B0394FCFF099E5E6D2FD14922C67A9
+Setup.exe                       2FB8CD50A9A72C1695C3D7E4EA48C2CC01DCFFE90673D5AD63023DC30E1BB9A4
+RunAs.exe                       C879151F9170944F06F5EDA0BCD68C1A25525C96EA9FD7187D259C2822070767
+Timer.exe                       BF7A481EC029B805D17AAB9FCDA9451567B16BDB52E2D558636717C3FC05FC6E
+Uninstall.exe                   0284F0A864247EE2111C737C3D629AC99E3AEE47E2264EB7F9DF7B8A93FCCF1E
+Repair.exe                      14B7A7CAA09BB6202562ED75BD6886AF6B61E09B167A9A6C3D6EA129604F60F4
 ```
